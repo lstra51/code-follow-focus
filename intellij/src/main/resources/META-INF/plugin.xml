@@ -1,0 +1,18 @@
+<idea-plugin>
+    <id>com.codex.codefollowfocus</id>
+    <name>Code Follow Focus</name>
+    <vendor email="local@example.invalid">Local Prototype</vendor>
+
+    <description><![CDATA[
+        Follow reference code while typing in IntelliJ IDEA.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+            id="Code Follow Focus"
+            anchor="right"
+            factoryClass="com.codex.codefollowfocus.CodeFollowFocusToolWindowFactory"/>
+    </extensions>
+</idea-plugin>

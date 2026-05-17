@@ -1,0 +1,89 @@
+{
+  "name": "code-follow-focus-vscode",
+  "displayName": "Code Follow Focus",
+  "description": "Follow reference code while typing in VS Code.",
+  "version": "0.0.1",
+  "publisher": "local-prototype",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:codeFollowFocus.sidebar",
+    "onCommand:codeFollowFocus.startFromCursor",
+    "onCommand:codeFollowFocus.stop",
+    "onCommand:codeFollowFocus.resetReference",
+    "onCommand:codeFollowFocus.useActiveSelection"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeFollowFocus.startFromCursor",
+        "title": "Code Follow Focus: Start From Cursor"
+      },
+      {
+        "command": "codeFollowFocus.stop",
+        "title": "Code Follow Focus: Stop"
+      },
+      {
+        "command": "codeFollowFocus.resetReference",
+        "title": "Code Follow Focus: Reset Reference"
+      },
+      {
+        "command": "codeFollowFocus.useActiveSelection",
+        "title": "Code Follow Focus: Use Active Selection as Reference"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "codeFollowFocus.sidebar",
+          "name": "Code Follow Focus",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "codeFollowFocus.startFromCursor"
+        },
+        {
+          "command": "codeFollowFocus.stop"
+        },
+        {
+          "command": "codeFollowFocus.resetReference"
+        },
+        {
+          "command": "codeFollowFocus.useActiveSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "2.15.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "overrides": {
+    "cheerio": "1.0.0-rc.12"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://example.invalid/local/code-follow-focus-vscode.git"
+  }
+}
